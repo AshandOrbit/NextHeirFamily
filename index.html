@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextHeir Family — Every Heirloom Has a Story</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --burgundy: #722F37;
+            --burgundy-light: #8B3A44;
+            --burgundy-dark: #5A252C;
+            --burgundy-glow: rgba(114, 47, 55, 0.4);
+            --rose: #C9A0A0;
+            --rose-light: #D4B5B5;
+            --gold: #D4AF37;
+            --cream: #FDF5E6;
+            --champagne: #F7E7CE;
+            --noir: #0A0A0A;
+            --velvet: #121212;
+            --smoke: #1A1A1A;
+            --slate: #2A2A2A;
+            --text-muted: #888;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--noir);
+            color: var(--cream);
+            line-height: 1.7;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            padding: 1rem 2rem;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--burgundy-dark);
+            z-index: 100;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+        
+        .logo-mark {
+            width: 40px; height: 40px;
+            background: linear-gradient(135deg, var(--burgundy-dark) 0%, var(--burgundy-light) 100%);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--cream);
+            font-size: 1rem;
+            box-shadow: 0 0 20px var(--burgundy-glow);
+        }
+        
+        .logo-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: var(--cream);
+        }
+        
+        .logo-text span {
+            color: var(--rose);
+        }
+        
+        .nav {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .nav a {
+            padding: 0.5rem 1rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            border-radius: 6px;
+        }
+        
+        .nav a:hover { color: var(--cream); }
+        
+        .nav-cta {
+            background: linear-gradient(135deg, var(--burgundy-dark) 0%, var(--burgundy) 100%) !important;
+            color: var(--cream) !important;
+            box-shadow: 0 0 20px var(--burgundy-glow);
+        }
+        
+        /* Geometric decorations */
+        .geo-circle {
+            position: absolute;
+            border: 1px solid var(--burgundy);
+            border-radius: 50%;
+            opacity: 0.4;
+        }
+        
+        .geo-square {
+            position: absolute;
+            border: 1px solid var(--rose);
+            opacity: 0.3;
+        }
+        
+        .geo-corner {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            opacity: 0.5;
+        }
+        
+        .geo-corner::before,
+        .geo-corner::after {
+            content: '';
+            position: absolute;
+            background: var(--burgundy);
+        }
+        
+        .geo-corner.tl::before { top: 0; left: 0; width: 100%; height: 1px; }
+        .geo-corner.tl::after { top: 0; left: 0; width: 1px; height: 100%; }
+        .geo-corner.tr::before { top: 0; right: 0; width: 100%; height: 1px; }
+        .geo-corner.tr::after { top: 0; right: 0; width: 1px; height: 100%; }
+        .geo-corner.bl::before { bottom: 0; left: 0; width: 100%; height: 1px; }
+        .geo-corner.bl::after { bottom: 0; left: 0; width: 1px; height: 100%; }
+        .geo-corner.br::before { bottom: 0; right: 0; width: 100%; height: 1px; }
+        .geo-corner.br::after { bottom: 0; right: 0; width: 1px; height: 100%; }
+        
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8rem 2rem 6rem;
+            position: relative;
+            background: radial-gradient(ellipse at center, rgba(114, 47, 55, 0.15) 0%, transparent 60%);
+        }
+        
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 200px;
+            background: linear-gradient(to top, var(--noir) 0%, transparent 100%);
+        }
+        
+        .hero .geo-circle.c1 { width: 400px; height: 400px; top: 10%; left: -100px; }
+        .hero .geo-circle.c2 { width: 200px; height: 200px; bottom: 20%; right: 5%; }
+        .hero .geo-square.s1 { width: 150px; height: 150px; top: 15%; right: 10%; transform: rotate(15deg); }
+        .hero .geo-square.s2 { width: 80px; height: 80px; bottom: 30%; left: 10%; transform: rotate(-10deg); }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+        
+        .hero-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 7vw, 4.5rem);
+            font-weight: 300;
+            color: var(--cream);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero-title em {
+            color: var(--rose);
+            font-style: italic;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--champagne);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.8;
+        }
+        
+        .btn-primary {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--burgundy-dark) 0%, var(--burgundy) 100%);
+            border: none;
+            border-radius: 6px;
+            color: var(--cream);
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            box-shadow: 0 0 30px var(--burgundy-glow);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 40px var(--burgundy-glow);
+        }
+        
+        /* Sections */
+        .section {
+            padding: 6rem 2rem;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--rose);
+            margin-bottom: 0.75rem;
+        }
+        
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 5vw, 2.75rem);
+            font-weight: 300;
+            color: var(--cream);
+            margin-bottom: 1rem;
+        }
+        
+        .section-subtitle {
+            color: var(--text-muted);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        /* What We Preserve */
+        .preserve-section {
+            background: linear-gradient(180deg, var(--noir) 0%, var(--velvet) 100%);
+        }
+        
+        .preserve-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+        
+        .preserve-card {
+            background: var(--smoke);
+            border: 1px solid var(--slate);
+            border-radius: 16px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .preserve-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--burgundy);
+        }
+        
+        .preserve-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--burgundy);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 30px var(--burgundy-glow);
+        }
+        
+        .preserve-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .preserve-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            color: var(--cream);
+            margin-bottom: 0.5rem;
+        }
+        
+        .preserve-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+        
+        /* Generations Section */
+        .generations-section {
+            background: var(--velvet);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .generations-section .geo-circle.c1 { width: 300px; height: 300px; top: -50px; right: -100px; }
+        .generations-section .geo-square.s1 { width: 120px; height: 120px; bottom: 10%; left: 5%; transform: rotate(20deg); }
+        
+        .generations-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .generations-content h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            color: var(--cream);
+            margin-bottom: 1.5rem;
+        }
+        
+        .generations-content h3 em {
+            color: var(--rose);
+            font-style: italic;
+        }
+        
+        .generations-content p {
+            color: var(--champagne);
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+        
+        .generations-list {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+        
+        .generations-list li {
+            padding: 0.5rem 0;
+            color: var(--cream);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .generations-list li::before {
+            content: '✓';
+            color: var(--rose);
+            font-weight: 600;
+        }
+        
+        /* Visual frame */
+        .visual-frame {
+            position: relative;
+            padding: 2rem;
+        }
+        
+        .visual-frame .geo-corner.tl { top: 0; left: 0; }
+        .visual-frame .geo-corner.tr { top: 0; right: 0; }
+        .visual-frame .geo-corner.bl { bottom: 0; left: 0; }
+        .visual-frame .geo-corner.br { bottom: 0; right: 0; }
+        
+        .generation-tree {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .gen-row {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+        }
+        
+        .gen-item {
+            background: var(--smoke);
+            border: 1px solid var(--slate);
+            border-radius: 12px;
+            padding: 1rem 1.5rem;
+            text-align: center;
+            min-width: 120px;
+        }
+        
+        .gen-item.active {
+            border-color: var(--burgundy);
+            background: linear-gradient(180deg, var(--smoke) 0%, var(--burgundy-dark) 100%);
+        }
+        
+        .gen-label {
+            font-size: 0.65rem;
+            color: var(--rose);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.25rem;
+        }
+        
+        .gen-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            color: var(--cream);
+        }
+        
+        .gen-connector {
+            width: 2px;
+            height: 20px;
+            background: var(--burgundy);
+            opacity: 0.5;
+        }
+        
+        /* Moments Section */
+        .moments-section {
+            background: linear-gradient(180deg, var(--velvet) 0%, var(--noir) 100%);
+            position: relative;
+        }
+        
+        .moments-section .geo-circle.c1 { width: 250px; height: 250px; bottom: 10%; left: -80px; }
+        
+        .moments-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        
+        .moment-card {
+            background: var(--smoke);
+            border: 1px solid var(--slate);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .moment-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--burgundy);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 30px var(--burgundy-glow);
+        }
+        
+        .moment-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .moment-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            color: var(--cream);
+            margin-bottom: 0.75rem;
+        }
+        
+        .moment-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+        
+        /* Packages */
+        .packages-section {
+            background: var(--noir);
+            position: relative;
+        }
+        
+        .packages-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(ellipse at center, rgba(114, 47, 55, 0.1) 0%, transparent 60%);
+        }
+        
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            position: relative;
+        }
+        
+        .package-card {
+            background: var(--velvet);
+            border: 1px solid var(--slate);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .package-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(ellipse at top, rgba(255,255,255,0.02) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        
+        .package-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--burgundy);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.4), 0 0 40px var(--burgundy-glow);
+        }
+        
+        .package-card.featured {
+            border-color: var(--burgundy);
+            background: linear-gradient(180deg, var(--velvet) 0%, var(--burgundy-dark) 100%);
+        }
+        
+        .package-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.25rem 0.75rem;
+            background: var(--rose);
+            color: var(--noir);
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            border-radius: 50px;
+        }
+        
+        .package-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.75rem;
+            color: var(--cream);
+            margin-bottom: 0.5rem;
+        }
+        
+        .package-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+        
+        .package-price {
+            font-size: 3rem;
+            font-weight: 600;
+            color: var(--cream);
+            margin-bottom: 0.25rem;
+        }
+        
+        .package-period {
+            font-size: 0.8rem;
+            color: var(--rose);
+            margin-bottom: 2rem;
+        }
+        
+        .package-features {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+        
+        .package-features li {
+            padding: 0.5rem 0;
+            font-size: 0.85rem;
+            color: var(--champagne);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+        
+        .package-features li::before {
+            content: '✓';
+            color: var(--rose);
+            font-weight: 600;
+        }
+        
+        .package-btn {
+            display: block;
+            width: 100%;
+            padding: 0.875rem;
+            background: linear-gradient(135deg, var(--burgundy-dark) 0%, var(--burgundy) 100%);
+            border: none;
+            border-radius: 8px;
+            color: var(--cream);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        
+        .package-btn:hover {
+            box-shadow: 0 0 30px var(--burgundy-glow);
+        }
+        
+        /* Quote */
+        .quote-section {
+            background: var(--velvet);
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .quote-section .geo-circle.c1 { width: 200px; height: 200px; top: 10%; left: 5%; }
+        .quote-section .geo-circle.c2 { width: 150px; height: 150px; bottom: 10%; right: 10%; }
+        
+        .quote-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            font-style: italic;
+            color: var(--cream);
+            max-width: 800px;
+            margin: 0 auto 1.5rem;
+            line-height: 1.5;
+        }
+        
+        .quote-attr {
+            font-size: 0.85rem;
+            color: var(--rose);
+        }
+        
+        /* CTA */
+        .cta-section {
+            background: var(--noir);
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+        
+        .cta-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: var(--cream);
+            margin-bottom: 1rem;
+        }
+        
+        .cta-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--velvet);
+            padding: 3rem 2rem;
+            border-top: 1px solid var(--burgundy-dark);
+        }
+        
+        .footer-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .footer-brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            color: var(--cream);
+        }
+        
+        .footer-brand span {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-family: 'Montserrat', sans-serif;
+            margin-top: 0.25rem;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--rose);
+        }
+        
+        .footer-copy {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1000px) {
+            .preserve-grid { grid-template-columns: repeat(2, 1fr); }
+            .generations-grid { grid-template-columns: 1fr; }
+            .moments-grid { grid-template-columns: 1fr; }
+            .packages-grid { grid-template-columns: 1fr; }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content { flex-direction: column; gap: 1rem; }
+            .nav { flex-wrap: wrap; justify-content: center; }
+            .preserve-grid { grid-template-columns: 1fr; }
+            .gen-row { flex-direction: column; align-items: center; }
+            .footer-content { flex-direction: column; gap: 1.5rem; text-align: center; }
+            .footer-links { flex-wrap: wrap; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <a href="#" class="logo">
+                <div class="logo-mark">N</div>
+                <div class="logo-text">NextHeir <span>Family</span></div>
+            </a>
+            <nav class="nav">
+                <a href="#preserve">What We Preserve</a>
+                <a href="#packages">Packages</a>
+                <a href="#moments">Life Moments</a>
+                <a href="#packages" class="nav-cta">Start Your Vault</a>
+            </nav>
+        </div>
+    </header>
+    
+    <section class="hero">
+        <div class="geo-circle c1"></div>
+        <div class="geo-circle c2"></div>
+        <div class="geo-square s1"></div>
+        <div class="geo-square s2"></div>
+        
+        <div class="hero-content">
+            <div class="hero-icon">👨‍👩‍👧‍👦</div>
+            <h1 class="hero-title">Every Heirloom Has <em>a Story</em></h1>
+            <p class="hero-subtitle">The watch your grandfather wore. The necklace your mother treasured. The traditions that make your family yours. Preserve them all — objects, stories, and the connections between generations.</p>
+            <a href="#packages" class="btn-primary">Start Your Family Vault</a>
+        </div>
+    </section>
+    
+    <section class="section preserve-section" id="preserve">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">What We Preserve</p>
+                <h2 class="section-title">Objects. Stories. Traditions.</h2>
+                <p class="section-subtitle">Everything that makes your family, your family.</p>
+            </div>
+            
+            <div class="preserve-grid">
+                <div class="preserve-card">
+                    <div class="preserve-icon">⌚</div>
+                    <h3 class="preserve-name">Heirlooms</h3>
+                    <p class="preserve-desc">Jewelry, watches, furniture, art — documented with photos, provenance, and the stories behind them.</p>
+                </div>
+                <div class="preserve-card">
+                    <div class="preserve-icon">📜</div>
+                    <h3 class="preserve-name">Family Stories</h3>
+                    <p class="preserve-desc">The tales passed down at dinner tables. Immigration journeys. How your parents met. Captured forever.</p>
+                </div>
+                <div class="preserve-card">
+                    <div class="preserve-icon">🎄</div>
+                    <h3 class="preserve-name">Traditions</h3>
+                    <p class="preserve-desc">Holiday recipes, annual rituals, the way things are done — documented so they're never lost.</p>
+                </div>
+                <div class="preserve-card">
+                    <div class="preserve-icon">🎥</div>
+                    <h3 class="preserve-name">Living History</h3>
+                    <p class="preserve-desc">Video interviews with elders. Their voices, their memories, their wisdom — preserved for generations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section generations-section">
+        <div class="geo-circle c1"></div>
+        <div class="geo-square s1"></div>
+        
+        <div class="container">
+            <div class="generations-grid">
+                <div class="generations-content">
+                    <h3>Built for <em>Generations</em></h3>
+                    <p>Your family vault grows with your family. Add branches as children are born. Designate heirs for specific items. Let the next generation add their own stories to objects they inherit.</p>
+                    <p>A living document of who you are and where you came from.</p>
+                    <ul class="generations-list">
+                        <li>Unlimited family members</li>
+                        <li>Heir designation for each item</li>
+                        <li>Permission levels (view, contribute, manage)</li>
+                        <li>Branch vaults for extended family</li>
+                        <li>Automatic transfer on life events</li>
+                    </ul>
+                </div>
+                <div class="visual-frame">
+                    <div class="geo-corner tl"></div>
+                    <div class="geo-corner tr"></div>
+                    <div class="geo-corner bl"></div>
+                    <div class="geo-corner br"></div>
+                    <div class="generation-tree">
+                        <div class="gen-row">
+                            <div class="gen-item">
+                                <div class="gen-label">Grandparents</div>
+                                <div class="gen-name">Their Stories</div>
+                            </div>
+                        </div>
+                        <div class="gen-connector"></div>
+                        <div class="gen-row">
+                            <div class="gen-item active">
+                                <div class="gen-label">You</div>
+                                <div class="gen-name">Your Vault</div>
+                            </div>
+                        </div>
+                        <div class="gen-connector"></div>
+                        <div class="gen-row">
+                            <div class="gen-item">
+                                <div class="gen-label">Children</div>
+                                <div class="gen-name">Their Future</div>
+                            </div>
+                            <div class="gen-item">
+                                <div class="gen-label">Children</div>
+                                <div class="gen-name">Their Future</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section moments-section" id="moments">
+        <div class="geo-circle c1"></div>
+        
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">Life Moments</p>
+                <h2 class="section-title">When to Start Your Vault</h2>
+                <p class="section-subtitle">There's no wrong time. But some moments matter more.</p>
+            </div>
+            
+            <div class="moments-grid">
+                <div class="moment-card">
+                    <div class="moment-icon">👶</div>
+                    <h4 class="moment-title">New Baby</h4>
+                    <p class="moment-desc">Start documenting from day one. First gifts, family heirlooms passed down, the stories they'll want to know.</p>
+                </div>
+                <div class="moment-card">
+                    <div class="moment-icon">🏠</div>
+                    <h4 class="moment-title">New Home</h4>
+                    <p class="moment-desc">Moving is a natural time to take stock. Document what you own, what it means, where it came from.</p>
+                </div>
+                <div class="moment-card">
+                    <div class="moment-icon">🎂</div>
+                    <h4 class="moment-title">Milestone Birthday</h4>
+                    <p class="moment-desc">40, 50, 60 — birthdays that make you think about legacy. Start capturing before memories fade.</p>
+                </div>
+                <div class="moment-card">
+                    <div class="moment-icon">👴</div>
+                    <h4 class="moment-title">Aging Parents</h4>
+                    <p class="moment-desc">Interview them now. Record their voices. Learn the stories behind their things while you still can.</p>
+                </div>
+                <div class="moment-card">
+                    <div class="moment-icon">🎓</div>
+                    <h4 class="moment-title">Kids Leaving Home</h4>
+                    <p class="moment-desc">They're starting their own lives. Give them a vault of their own, connected to yours.</p>
+                </div>
+                <div class="moment-card">
+                    <div class="moment-icon">📦</div>
+                    <h4 class="moment-title">Inherited Items</h4>
+                    <p class="moment-desc">You've received family heirlooms. Now document them before the stories are lost.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section packages-section" id="packages">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-label">Family Packages</p>
+                <h2 class="section-title">Choose Your Vault</h2>
+                <p class="section-subtitle">One-time purchase. Lifetime preservation. Your legacy starts here.</p>
+            </div>
+            
+            <div class="packages-grid">
+                <div class="package-card">
+                    <h3 class="package-name">Keepsake</h3>
+                    <p class="package-desc">For individuals starting out</p>
+                    <div class="package-price">$99</div>
+                    <div class="package-period">one-time</div>
+                    <ul class="package-features">
+                        <li>Digital family vault</li>
+                        <li>Up to 10 heirlooms</li>
+                        <li>Photo & video upload</li>
+                        <li>Basic family tree</li>
+                        <li>Shareable vault link</li>
+                        <li>1 designated heir</li>
+                    </ul>
+                    <a href="#" class="package-btn">Get Started</a>
+                </div>
+                
+                <div class="package-card featured">
+                    <span class="package-badge">Most Popular</span>
+                    <h3 class="package-name">Legacy</h3>
+                    <p class="package-desc">For growing families</p>
+                    <div class="package-price">$249</div>
+                    <div class="package-period">one-time</div>
+                    <ul class="package-features">
+                        <li>Everything in Keepsake</li>
+                        <li>Up to 50 heirlooms</li>
+                        <li>Unlimited family members</li>
+                        <li>Video interviews (DIY kit)</li>
+                        <li>Tradition documentation</li>
+                        <li>Multiple heirs per item</li>
+                        <li>Branch vaults for children</li>
+                    </ul>
+                    <a href="#" class="package-btn">Get Started</a>
+                </div>
+                
+                <div class="package-card">
+                    <h3 class="package-name">Dynasty</h3>
+                    <p class="package-desc">For established families</p>
+                    <div class="package-price">$599</div>
+                    <div class="package-period">one-time</div>
+                    <ul class="package-features">
+                        <li>Everything in Legacy</li>
+                        <li>Unlimited heirlooms</li>
+                        <li>Professional story writing</li>
+                        <li>Family interview coordination</li>
+                        <li>Video documentary</li>
+                        <li>Blockchain certification</li>
+                        <li>Physical family book</li>
+                        <li>Concierge support</li>
+                    </ul>
+                    <a href="#" class="package-btn">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="quote-section">
+        <div class="geo-circle c1"></div>
+        <div class="geo-circle c2"></div>
+        
+        <div class="container">
+            <p class="quote-text">"We don't inherit the earth from our ancestors — we borrow it from our children. The same is true of stories."</p>
+            <p class="quote-attr">— For the families we serve</p>
+        </div>
+    </section>
+    
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="cta-title">Your Family's Story Matters</h2>
+            <p class="cta-subtitle">Don't let it fade with time. Start preserving today.</p>
+            <a href="#packages" class="btn-primary">Create Your Family Vault</a>
+        </div>
+    </section>
+    
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                NextHeir Family
+                <span>Where stories live forever.</span>
+            </div>
+            <div class="footer-links">
+                <a href="#">About</a>
+                <a href="#packages">Packages</a>
+                <a href="#">Weddings</a>
+                <a href="#">Memorial</a>
+                <a href="#">Contact</a>
+            </div>
+            <div class="footer-copy">
+                © 2025 NextHeir by Element United
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
